@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saboor Khan — Frontend Developer &amp; Digital Artist</title>
+<meta name="description" content="Portfolio of Saboor Khan, BCA student, frontend developer, programmer and digital artist.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ============================================================
+   TOKENS
+============================================================ */
+:root{
+  --ink:#0A0E1A;
+  --ink-soft:#121729;
+  --paper:#F6F8FC;
+  --paper-soft:#EEF1F8;
+  --blue:#2F6FED;
+  --blue-soft:#5B8DF6;
+  --violet:#7C5CFC;
+  --amber:#FFB86B;
+  --text:#0E1424;
+  --text-soft:#5C6479;
+  --line: rgba(14,20,36,0.09);
+  --card: rgba(255,255,255,0.72);
+  --card-solid:#ffffff;
+  --glass-blur: 18px;
+  --radius: 18px;
+  --shadow: 0 20px 50px -20px rgba(20,30,60,0.25);
+  --grad-brand: linear-gradient(135deg,#2F6FED 0%, #7C5CFC 100%);
+  --grad-art: linear-gradient(135deg,#7C5CFC 0%, #FFB86B 100%);
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+}
+
+html.dark{
+  --ink:#0A0E1A;
+  --paper:#0A0E1A;
+  --paper-soft:#0F1526;
+  --text:#EAECF5;
+  --text-soft:#9AA1B8;
+  --line: rgba(255,255,255,0.09);
+  --card: rgba(18,23,41,0.65);
+  --card-solid:#121729;
+  --shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--text);
+  transition:background .4s ease,color .4s ease;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+section{padding:120px 8vw;position:relative;}
+@media(max-width:768px){section{padding:80px 6vw;}}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:.78rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--blue);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+.eyebrow::before{
+  content:'';
+  width:26px;height:2px;
+  background:var(--grad-brand);
+  display:inline-block;
+  border-radius:2px;
+}
+.section-title{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(2rem,4vw,3rem);
+  letter-spacing:-.02em;
+  margin-bottom:14px;
+}
+.section-sub{
+  color:var(--text-soft);
+  max-width:560px;
+  font-size:1.02rem;
+  margin-bottom:56px;
+}
+
+/* ============================================================
+   SCROLL PROGRESS
+============================================================ */
+#scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:var(--grad-brand);
+  z-index:9999;
+  transition:width .1s linear;
+}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:900;
+  padding:18px 8vw;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .35s ease;
+}
+header.scrolled{
+  padding:12px 8vw;
+  background:var(--card);
+  backdrop-filter:blur(var(--glass-blur));
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  border-bottom:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.logo{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.3rem;
+  display:flex;align-items:center;gap:10px;
+}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--grad-brand);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:.95rem;font-weight:700;
+  font-family:var(--font-mono);
+}
+nav ul{display:flex;gap:34px;}
+nav a{
+  font-size:.88rem;font-weight:500;color:var(--text-soft);
+  position:relative;padding:4px 0;
+  transition:color .25s ease;
+}
+nav a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+  background:var(--grad-brand);transition:width .25s ease;border-radius:2px;
+}
+nav a:hover,nav a.active{color:var(--text);}
+nav a:hover::after,nav a.active::after{width:100%;}
+.nav-actions{display:flex;align-items:center;gap:14px;}
+.theme-toggle{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all .3s ease;
+  background:var(--card);
+}
+.theme-toggle:hover{transform:rotate(20deg);border-color:var(--blue);}
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;font-size:1.1rem;}
+.mobile-menu{
+  position:fixed;top:0;right:-100%;width:78%;max-width:340px;height:100vh;
+  background:var(--card-solid);z-index:1000;transition:right .4s ease;
+  padding:100px 32px;box-shadow:var(--shadow);
+}
+.mobile-menu.open{right:0;}
+.mobile-menu ul{display:flex;flex-direction:column;gap:26px;}
+.mobile-menu a{font-family:var(--font-display);font-size:1.3rem;font-weight:600;}
+.menu-close{position:absolute;top:28px;right:28px;font-size:1.4rem;}
+@media(max-width:900px){
+  nav{display:none;}
+  .burger{display:flex;}
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 26px;border-radius:100px;
+  font-weight:600;font-size:.92rem;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.btn-primary{
+  background:var(--grad-brand);color:#fff;
+  box-shadow:0 12px 30px -10px rgba(47,111,237,0.55);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 34px -10px rgba(47,111,237,0.6);}
+.btn-outline{
+  border:1.5px solid var(--line);color:var(--text);
+  background:var(--card);
+}
+.btn-outline:hover{border-color:var(--blue);transform:translateY(-3px);}
+.btn-sm{padding:9px 18px;font-size:.8rem;}
+
+/* ============================================================
+   HERO
+============================================================ */
+#home{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding-top:120px;
+  position:relative;
+  overflow:hidden;
+}
+.blob{
+  position:absolute;border-radius:50%;
+  filter:blur(70px);opacity:.45;z-index:0;
+  animation:float 14s ease-in-out infinite;
+}
+.blob1{width:420px;height:420px;background:var(--grad-brand);top:-100px;right:-80px;}
+.blob2{width:340px;height:340px;background:var(--grad-art);bottom:-100px;left:-60px;animation-delay:-6s;}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(-30px,30px) scale(1.08);}
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:60px;
+  align-items:center;position:relative;z-index:2;width:100%;
+}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+
+.hero-hi{
+  font-family:var(--font-mono);color:var(--blue);font-size:.95rem;
+  letter-spacing:.06em;margin-bottom:18px;display:block;
+}
+.hero-name{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.03;letter-spacing:-.03em;
+  margin-bottom:20px;
+}
+.hero-name span{
+  background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-role{
+  font-family:var(--font-mono);font-size:clamp(1.05rem,2vw,1.35rem);
+  color:var(--text-soft);min-height:34px;margin-bottom:26px;
+}
+.hero-role .cursor{display:inline-block;width:2px;background:var(--blue);margin-left:2px;animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.hero-desc{max-width:520px;color:var(--text-soft);margin-bottom:36px;font-size:1.02rem;}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:44px;}
+.hero-socials{display:flex;gap:14px;}
+.social-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s ease;background:var(--card);
+}
+.social-btn:hover{background:var(--grad-brand);color:#fff;transform:translateY(-4px);border-color:transparent;}
+
+/* hero code panel */
+.code-panel{
+  background:var(--ink-soft);border-radius:20px;padding:26px 28px;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.06);
+  font-family:var(--font-mono);font-size:.86rem;color:#c9d1f0;
+  position:relative;
+}
+.code-dots{display:flex;gap:8px;margin-bottom:18px;}
+.code-dots span{width:11px;height:11px;border-radius:50%;}
+.code-dots span:nth-child(1){background:#ff5f56;}
+.code-dots span:nth-child(2){background:#ffbd2e;}
+.code-dots span:nth-child(3){background:#27c93f;}
+.code-panel .kw{color:#7C9CFC;}
+.code-panel .str{color:#FFB86B;}
+.code-panel .prop{color:#8be9c7;}
+.code-panel pre{white-space:pre-wrap;line-height:1.85;}
+.scroll-cue{
+  position:absolute;bottom:36px;left:8vw;display:flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:.75rem;color:var(--text-soft);z-index:2;
+}
+.scroll-cue .line{width:1px;height:36px;background:var(--text-soft);position:relative;overflow:hidden;}
+.scroll-cue .line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--blue);animation:scrolldown 2s ease-in-out infinite;}
+@keyframes scrolldown{0%{top:-100%;}100%{top:100%;}}
+
+/* ============================================================
+   REVEAL
+============================================================ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ============================================================
+   ABOUT
+============================================================ */
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px;}}
+.about-photo{
+  aspect-ratio:4/5;border-radius:24px;
+  background:var(--grad-art);position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.about-photo::before{
+  content:'SK';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:6rem;color:rgba(255,255,255,0.25);
+}
+.about-photo .frame{
+  position:absolute;inset:18px;border:1.5px solid rgba(255,255,255,0.4);border-radius:16px;
+}
+.about-text p{color:var(--text-soft);margin-bottom:18px;font-size:1.02rem;}
+.about-text strong{color:var(--text);}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;}
+.stat-card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;
+  text-align:center;backdrop-filter:blur(var(--glass-blur));
+}
+.stat-num{font-family:var(--font-display);font-size:2rem;font-weight:700;
+  background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.stat-label{font-size:.78rem;color:var(--text-soft);margin-top:4px;font-family:var(--font-mono);}
+
+/* ============================================================
+   TIMELINE (shared: education + experience)
+============================================================ */
+.timeline{position:relative;max-width:760px;}
+.timeline::before{
+  content:'';position:absolute;left:20px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--blue),var(--violet));
+}
+.tl-item{position:relative;padding-left:60px;margin-bottom:44px;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-dot{
+  position:absolute;left:11px;top:4px;width:20px;height:20px;border-radius:50%;
+  background:var(--grad-brand);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--blue);
+}
+.tl-date{font-family:var(--font-mono);font-size:.78rem;color:var(--blue);margin-bottom:6px;display:block;}
+.tl-title{font-family:var(--font-display);font-size:1.25rem;font-weight:600;margin-bottom:6px;}
+.tl-org{color:var(--text-soft);font-size:.92rem;margin-bottom:8px;}
+.tl-desc{color:var(--text-soft);font-size:.94rem;max-width:520px;}
+
+/* ============================================================
+   SKILLS
+============================================================ */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 60px;}
+@media(max-width:800px){.skills-grid{grid-template-columns:1fr;}}
+.skill-cat-title{font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+.skill-cat-title i{color:var(--blue);}
+.skill-item{margin-bottom:20px;}
+.skill-top{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:8px;}
+.skill-top span:last-child{font-family:var(--font-mono);color:var(--text-soft);}
+.skill-bar{height:8px;border-radius:6px;background:var(--paper-soft);overflow:hidden;border:1px solid var(--line);}
+.skill-fill{height:100%;width:0%;border-radius:6px;background:var(--grad-brand);transition:width 1.4s cubic-bezier(.16,1,.3,1);}
+
+.soft-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.soft-tag{
+  padding:9px 16px;border-radius:100px;border:1px solid var(--line);
+  font-size:.82rem;background:var(--card);font-family:var(--font-mono);
+  transition:all .25s ease;
+}
+.soft-tag:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-2px);}
+
+/* ============================================================
+   SERVICES
+============================================================ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+@media(max-width:900px){.services-grid{grid-template-columns:1fr;}}
+.service-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:38px 30px;backdrop-filter:blur(var(--glass-blur));
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  position:relative;overflow:hidden;
+}
+.service-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--blue);}
+.service-icon{
+  width:56px;height:56px;border-radius:14px;background:var(--grad-brand);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;margin-bottom:22px;
+}
+.service-card h3{font-family:var(--font-display);font-size:1.2rem;margin-bottom:10px;font-weight:600;}
+.service-card p{color:var(--text-soft);font-size:.92rem;}
+
+/* ============================================================
+   PROJECTS
+============================================================ */
+.filter-row{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap;}
+.filter-btn{
+  padding:10px 20px;border-radius:100px;border:1px solid var(--line);
+  font-size:.85rem;font-weight:500;background:var(--card);transition:all .25s ease;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--grad-brand);color:#fff;border-color:transparent;}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+@media(max-width:1000px){.projects-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.projects-grid{grid-template-columns:1fr;}}
+.project-card{
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  background:var(--card);backdrop-filter:blur(var(--glass-blur));
+  transition:transform .35s ease, box-shadow .35s ease;
+}
+.project-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);}
+.project-thumb{
+  aspect-ratio:16/10;position:relative;display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,0.85);font-family:var(--font-mono);font-size:.85rem;overflow:hidden;
+}
+.project-thumb i{font-size:2.2rem;}
+.pg1{background:var(--grad-brand);}
+.pg2{background:var(--grad-art);}
+.pg3{background:linear-gradient(135deg,#2F6FED,#0A0E1A);}
+.pg4{background:linear-gradient(135deg,#FFB86B,#7C5CFC);}
+.project-body{padding:26px;}
+.project-body h3{font-family:var(--font-display);font-size:1.1rem;margin-bottom:8px;}
+.project-body p{color:var(--text-soft);font-size:.88rem;margin-bottom:16px;}
+.tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.tech-tag{
+  font-family:var(--font-mono);font-size:.72rem;padding:5px 10px;border-radius:6px;
+  background:var(--paper-soft);color:var(--text-soft);border:1px solid var(--line);
+}
+.project-links{display:flex;gap:10px;}
+
+/* ============================================================
+   ACHIEVEMENTS / CERTS
+============================================================ */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media(max-width:900px){.ach-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.ach-grid{grid-template-columns:1fr;}}
+.ach-card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;
+  text-align:center;transition:all .3s ease;
+}
+.ach-card:hover{border-color:var(--amber);transform:translateY(-6px);}
+.ach-icon{
+  width:52px;height:52px;border-radius:50%;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--grad-art);color:#fff;font-size:1.2rem;
+}
+.ach-card h4{font-family:var(--font-display);font-size:1rem;margin-bottom:6px;}
+.ach-card p{color:var(--text-soft);font-size:.82rem;}
+
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media(max-width:800px){.cert-grid{grid-template-columns:1fr;}}
+.cert-card{
+  border:1.5px dashed var(--line);border-radius:16px;padding:34px 24px;text-align:center;
+  background:var(--card);transition:all .3s ease;
+}
+.cert-card:hover{border-color:var(--blue);border-style:solid;}
+.cert-card i{font-size:1.8rem;color:var(--blue);margin-bottom:14px;}
+.cert-card h4{font-family:var(--font-display);font-size:1rem;margin-bottom:6px;}
+.cert-card span{font-size:.78rem;color:var(--text-soft);font-family:var(--font-mono);}
+
+/* ============================================================
+   RESUME
+============================================================ */
+.resume-box{
+  background:var(--grad-brand);border-radius:28px;padding:70px 8vw;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:30px;
+  color:#fff;position:relative;overflow:hidden;
+}
+.resume-box::before{
+  content:'';position:absolute;width:300px;height:300px;border-radius:50%;
+  background:rgba(255,255,255,0.08);top:-100px;right:-60px;
+}
+.resume-box h2{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:10px;}
+.resume-box p{opacity:.9;max-width:420px;}
+.btn-white{background:#fff;color:var(--blue);}
+.btn-white:hover{transform:translateY(-3px);}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+.contact-info-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:28px;}
+.contact-icon{
+  width:46px;height:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--blue);flex-shrink:0;
+}
+.contact-info-item h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-soft);margin-bottom:4px;font-family:var(--font-mono);}
+.contact-info-item p{font-size:.98rem;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-size:.82rem;margin-bottom:8px;color:var(--text-soft);font-family:var(--font-mono);}
+.form-group input,.form-group textarea{
+  width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--text);font-family:var(--font-body);font-size:.94rem;
+  transition:border-color .25s ease;
+}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--blue);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:560px){.form-row{grid-template-columns:1fr;}}
+.form-note{font-size:.8rem;color:var(--text-soft);margin-top:14px;}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{
+  padding:50px 8vw 30px;border-top:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;
+}
+footer .logo{margin-bottom:6px;}
+.footer-socials{display:flex;gap:14px;}
+footer p{color:var(--text-soft);font-size:.85rem;}
+
+/* ============================================================
+   SCROLL TO TOP
+============================================================ */
+#to-top{
+  position:fixed;bottom:30px;right:30px;width:48px;height:48px;border-radius:50%;
+  background:var(--grad-brand);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(20px);
+  transition:all .35s ease;z-index:800;
+}
+#to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+
+/* toast */
+#toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink-soft);color:#fff;padding:14px 26px;border-radius:100px;
+  font-size:.88rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .35s ease;z-index:9999;
+  display:flex;align-items:center;gap:10px;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001s !important; transition-duration:0.001s !important;}
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- NAVBAR -->
+<header id="site-header">
+  <div class="logo"><div class="logo-mark">SK</div>Saboor Khan</div>
+  <nav>
+    <ul>
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#achievements" class="nav-link">Achievements</a></li>
+      <li><a href="#certifications" class="nav-link">Certs</a></li>
+      <li><a href="#resume" class="nav-link">Resume</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+    <button class="burger" id="burger-btn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button class="menu-close" id="menu-close"><i class="fa-solid fa-xmark"></i></button>
+  <ul>
+    <li><a href="#home" class="m-link">Home</a></li>
+    <li><a href="#about" class="m-link">About</a></li>
+    <li><a href="#education" class="m-link">Education</a></li>
+    <li><a href="#skills" class="m-link">Skills</a></li>
+    <li><a href="#projects" class="m-link">Projects</a></li>
+    <li><a href="#experience" class="m-link">Experience</a></li>
+    <li><a href="#achievements" class="m-link">Achievements</a></li>
+    <li><a href="#certifications" class="m-link">Certifications</a></li>
+    <li><a href="#resume" class="m-link">Resume</a></li>
+    <li><a href="#contact" class="m-link">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="hero-grid">
+    <div>
+      <span class="hero-hi">// Hello, I'm</span>
+      <h1 class="hero-name">Saboor <span>Khan</span></h1>
+      <div class="hero-role" id="typing-text"></div>
+      <p class="hero-desc">BCA student at Women's College, Cluster University, building clean interfaces and creative digital experiences — where code meets design.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-diagram-project"></i> View My Work</a>
+        <a href="#resume" class="btn btn-outline"><i class="fa-solid fa-download"></i> Download Resume</a>
+      </div>
+      <div class="hero-socials">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="code-panel reveal">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <pre><span class="kw">const</span> developer = {
+  <span class="prop">name</span>: <span class="str">'Saboor Khan'</span>,
+  <span class="prop">role</span>: <span class="str">'Frontend Developer'</span>,
+  <span class="prop">education</span>: <span class="str">'BCA, 1st Year'</span>,
+  <span class="prop">skills</span>: [<span class="str">'HTML'</span>, <span class="str">'CSS'</span>, <span class="str">'JS'</span>],
+  <span class="prop">passion</span>: <span class="str">'Code + Art'</span>,
+  <span class="prop">status</span>: <span class="str">'Open to opportunities'</span>
+};</pre>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div>SCROLL</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="eyebrow">About Me</span>
+  <h2 class="section-title reveal">The person behind the code</h2>
+  <div class="about-grid">
+    <div class="about-photo reveal"><div class="frame"></div></div>
+    <div class="about-text reveal">
+      <p>I am <strong>Saboor Khan</strong>, a Bachelor of Computer Applications (BCA) student at <strong>Women's College, Cluster University</strong>. I am passionate about software development, frontend web technologies, and creative digital design.</p>
+      <p>I enjoy learning new technologies, solving programming problems, and designing clean, user-friendly interfaces. I continuously work on improving my technical and creative skills while building projects that combine functionality with aesthetics.</p>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num" data-count="1">0</div><div class="stat-label">Year in BCA</div></div>
+        <div class="stat-card"><div class="stat-num" data-count="10">0</div><div class="stat-label">Projects Built</div></div>
+        <div class="stat-card"><div class="stat-num" data-count="5">0</div><div class="stat-label">Tech Explored</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <span class="eyebrow">Education</span>
+  <h2 class="section-title reveal">Academic journey</h2>
+  <p class="section-sub reveal">The foundation behind the code — school and college, in order.</p>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <span class="tl-date">Currently — 1st Year</span>
+      <h3 class="tl-title">Bachelor of Computer Applications (BCA)</h3>
+      <div class="tl-org">Women's College, Cluster University</div>
+      <p class="tl-desc">Pursuing a foundational degree in computer applications, covering programming, software development and web technologies.</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <span class="tl-date">Schooling</span>
+      <h3 class="tl-title">Secondary Education</h3>
+      <div class="tl-org">Mallinson Girls School</div>
+      <p class="tl-desc">Built the academic and creative foundation that led into a technology-focused higher education path.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="eyebrow">Skills</span>
+  <h2 class="section-title reveal">What I work with</h2>
+  <p class="section-sub reveal">A growing toolkit across programming, frontend development and creative design.</p>
+  <div class="skills-grid">
+    <div class="reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-code"></i> Programming Languages</div>
+      <div class="skill-item">
+        <div class="skill-top"><span>C</span><span>Basic</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="45"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>JavaScript</span><span>Basic</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="40"></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-laptop-code"></i> Frontend Development</div>
+      <div class="skill-item">
+        <div class="skill-top"><span>HTML5</span><span>Proficient</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>CSS3</span><span>Proficient</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Responsive Design</span><span>Growing</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-palette"></i> Design &amp; Creativity</div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Digital Art</span><span>Practicing</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>Canva</span><span>Comfortable</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-people-group"></i> Other Skills</div>
+      <div class="soft-tags">
+        <span class="soft-tag">Problem Solving</span>
+        <span class="soft-tag">Teamwork</span>
+        <span class="soft-tag">Communication</span>
+        <span class="soft-tag">Time Management</span>
+        <span class="soft-tag">Presentation Skills</span>
+        <span class="soft-tag">Fast Learner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="eyebrow">Services</span>
+  <h2 class="section-title reveal">How I can help</h2>
+  <p class="section-sub reveal">Practical frontend work, designed with care.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+      <h3>Frontend Website Development</h3>
+      <p>Building clean, functional websites using HTML, CSS and JavaScript, with attention to structure and detail.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+      <h3>Responsive Website Design</h3>
+      <p>Designing layouts that adapt smoothly across desktop, tablet and mobile screens.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <h3>Creative Digital Solutions</h3>
+      <p>Blending design sensibility with code to create interfaces that feel considered, not just functional.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <span class="eyebrow">Projects</span>
+  <h2 class="section-title reveal">Selected work</h2>
+  <p class="section-sub reveal">A mix of personal builds, practice clones and problem-solving exercises.</p>
+  <div class="filter-row reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+    <button class="filter-btn" data-filter="landing">Landing Pages</button>
+    <button class="filter-btn" data-filter="clone">Clones</button>
+    <button class="filter-btn" data-filter="problem">Problem Solving</button>
+  </div>
+  <div class="projects-grid" id="projects-grid">
+    <div class="project-card reveal" data-cat="portfolio">
+      <div class="project-thumb pg1"><i class="fa-solid fa-id-card"></i></div>
+      <div class="project-body">
+        <h3>Personal Portfolio Website</h3>
+        <p>A responsive personal portfolio showcasing skills, projects and contact details.</p>
+        <div class="tech-tags"><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JS</span></div>
+        <div class="project-links">
+          <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal" data-cat="landing">
+      <div class="project-thumb pg2"><i class="fa-solid fa-rectangle-ad"></i></div>
+      <div class="project-body">
+        <h3>Responsive Landing Page</h3>
+        <p>A fully responsive landing page built to practice layout, spacing and modern CSS techniques.</p>
+        <div class="tech-tags"><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span></div>
+        <div class="project-links">
+          <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal" data-cat="clone">
+      <div class="project-thumb pg3"><i class="fa-solid fa-clone"></i></div>
+      <div class="project-body">
+        <h3>Webpage Cloning</h3>
+        <p>Recreated an existing website's UI to sharpen HTML/CSS structuring and pixel-level accuracy.</p>
+        <div class="tech-tags"><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JS</span></div>
+        <div class="project-links">
+          <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card reveal" data-cat="problem">
+      <div class="project-thumb pg4"><i class="fa-solid fa-puzzle-piece"></i></div>
+      <div class="project-body">
+        <h3>Problem Solving Practice</h3>
+        <p>A collection of small programs and logic exercises solved using core programming concepts.</p>
+        <div class="tech-tags"><span class="tech-tag">C</span><span class="tech-tag">JavaScript</span></div>
+        <div class="project-links">
+          <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <span class="eyebrow">Experience</span>
+  <h2 class="section-title reveal">My journey so far</h2>
+  <p class="section-sub reveal">Not a job history yet — a record of consistent, hands-on learning.</p>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <span class="tl-date">Ongoing</span>
+      <h3 class="tl-title">College Academic Projects</h3>
+      <div class="tl-org">BCA, Women's College, Cluster University</div>
+      <p class="tl-desc">Applying classroom concepts to hands-on programming and web assignments.</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <span class="tl-date">Ongoing</span>
+      <h3 class="tl-title">Self-Learning Journey</h3>
+      <div class="tl-org">Independent Study</div>
+      <p class="tl-desc">Learning HTML, CSS, JavaScript and programming fundamentals through self-driven practice.</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <span class="tl-date">Ongoing</span>
+      <h3 class="tl-title">Frontend Practice Projects</h3>
+      <div class="tl-org">Personal Practice</div>
+      <p class="tl-desc">Building small websites and UI components to strengthen frontend fundamentals.</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <span class="tl-date">Ongoing</span>
+      <h3 class="tl-title">Creative Design Work</h3>
+      <div class="tl-org">Digital Art &amp; Canva</div>
+      <p class="tl-desc">Exploring digital art and design tools to build a creative, design-aware approach to development.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <span class="eyebrow">Achievements</span>
+  <h2 class="section-title reveal">Milestones along the way</h2>
+  <div class="ach-grid">
+    <div class="ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-diagram-project"></i></div><h4>Academic Projects</h4><p>Completed coursework projects in programming and applications.</p></div>
+    <div class="ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-chalkboard-user"></i></div><h4>Technical Workshops</h4><p>Participated in workshops to sharpen technical skills.</p></div>
+    <div class="ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-person-chalkboard"></i></div><h4>College Presentations</h4><p>Presented topics and project work to peers and faculty.</p></div>
+    <div class="ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-palette"></i></div><h4>Design Competitions</h4><p>Took part in design-focused competitions and creative challenges.</p></div>
+    <div class="ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-terminal"></i></div><h4>Programming Practice</h4><p>Consistent practice solving programming problems and exercises.</p></div>
+    <div class="ach-card reveal"><div class="ach-icon"><i class="fa-solid fa-star"></i></div><h4>Continuous Growth</h4><p>Steady progress across technical and creative skill areas.</p></div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <span class="eyebrow">Certifications</span>
+  <h2 class="section-title reveal">Credentials in progress</h2>
+  <p class="section-sub reveal">Certificates will be added here as they're completed.</p>
+  <div class="cert-grid">
+    <div class="cert-card reveal"><i class="fa-solid fa-file-code"></i><h4>Web Development</h4><span>Certificate placeholder</span></div>
+    <div class="cert-card reveal"><i class="fa-brands fa-square-js"></i><h4>JavaScript</h4><span>Certificate placeholder</span></div>
+    <div class="cert-card reveal"><i class="fa-solid fa-graduation-cap"></i><h4>Programming Fundamentals</h4><span>Certificate placeholder</span></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="resume-box reveal">
+    <div>
+      <h2>Want the full picture?</h2>
+      <p>Download my resume for a complete overview of my education, skills and projects.</p>
+    </div>
+    <a href="#" class="btn btn-white"><i class="fa-solid fa-file-arrow-down"></i> Download Resume</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="eyebrow">Contact</span>
+  <h2 class="section-title reveal">Let's connect</h2>
+  <p class="section-sub reveal">Open to opportunities, collaborations and a good conversation about code or design.</p>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fa-solid fa-user"></i></div>
+        <div><h4>Name</h4><p>Saboor Khan</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div><h4>Email</h4><p>your.email@example.com</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+        <div><h4>Phone</h4><p>+91 XXXXX XXXXX</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+        <div><h4>LinkedIn</h4><p>linkedin.com/in/your-profile</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+        <div><h4>GitHub</h4><p>github.com/your-username</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div><h4>Location</h4><p>Your City, India</p></div>
+      </div>
+    </div>
+    <form class="reveal" id="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" required placeholder="John Doe"></div>
+        <div class="form-group"><label>Your Email</label><input type="email" required placeholder="john@example.com"></div>
+      </div>
+      <div class="form-group"><label>Subject</label><input type="text" placeholder="Let's work together"></div>
+      <div class="form-group"><label>Message</label><textarea rows="5" required placeholder="Write your message here..."></textarea></div>
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+      <p class="form-note">This form is a static placeholder — connect it to a backend or a service like Formspree to receive messages.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><div class="logo-mark">SK</div>Saboor Khan</div>
+  <div class="footer-socials">
+    <a href="#" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" class="social-btn" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+  </div>
+  <p>&copy; <span id="year"></span> Saboor Khan. All rights reserved.</p>
+</footer>
+
+<button id="to-top" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div id="toast"><i class="fa-solid fa-circle-check"></i><span id="toast-msg"></span></div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* THEME TOGGLE (in-memory, no persistence) */
+const themeBtn = document.getElementById('theme-toggle');
+themeBtn.addEventListener('click', () => {
+  document.documentElement.classList.toggle('dark');
+  const icon = themeBtn.querySelector('i');
+  icon.classList.toggle('fa-moon');
+  icon.classList.toggle('fa-sun');
+});
+
+/* MOBILE MENU */
+const burger = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuClose = document.getElementById('menu-close');
+burger.addEventListener('click', () => mobileMenu.classList.add('open'));
+menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+document.querySelectorAll('.m-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+/* SCROLL PROGRESS + HEADER STATE + SCROLL TO TOP */
+const progress = document.getElementById('scroll-progress');
+const header = document.getElementById('site-header');
+const toTop = document.getElementById('to-top');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progress.style.width = scrolled + '%';
+  header.classList.toggle('scrolled', h.scrollTop > 30);
+  toTop.classList.toggle('show', h.scrollTop > 500);
+});
+toTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+/* TYPING EFFECT */
+const roles = ['Frontend Developer', 'Programmer', 'BCA Student', 'Digital Artist'];
+const typingEl = document.getElementById('typing-text');
+let rIdx = 0, cIdx = 0, deleting = false;
+function typeLoop(){
+  const current = roles[rIdx];
+  if(!deleting){
+    cIdx++;
+    typingEl.innerHTML = current.slice(0,cIdx) + '<span class="cursor"></span>';
+    if(cIdx === current.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
+  } else {
+    cIdx--;
+    typingEl.innerHTML = current.slice(0,cIdx) + '<span class="cursor"></span>';
+    if(cIdx === 0){ deleting = false; rIdx = (rIdx+1) % roles.length; }
+  }
+  setTimeout(typeLoop, deleting ? 45 : 90);
+}
+typeLoop();
+
+/* SCROLLSPY */
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    const top = sec.offsetTop - 140;
+    if(window.scrollY >= top) current = sec.getAttribute('id');
+  });
+  navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+});
+
+/* REVEAL ON SCROLL + COUNTERS + SKILL BARS */
+const revealEls = document.querySelectorAll('.reveal');
+const counters = document.querySelectorAll('.stat-num');
+const skillFills = document.querySelectorAll('.skill-fill');
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+
+      if(entry.target.querySelector('.stat-num') || entry.target.classList.contains('stat-card')){
+        counters.forEach(animateCounter);
+      }
+      const fills = entry.target.querySelectorAll('.skill-fill');
+      fills.forEach(f => { f.style.width = f.getAttribute('data-width') + '%'; });
+
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.2});
+revealEls.forEach(el => io.observe(el));
+
+function animateCounter(el){
+  if(el.dataset.done) return;
+  el.dataset.done = "1";
+  const target = parseInt(el.getAttribute('data-count'));
+  let cur = 0;
+  const step = Math.max(1, Math.ceil(target/40));
+  const t = setInterval(() => {
+    cur += step;
+    if(cur >= target){ cur = target; clearInterval(t); }
+    el.textContent = cur;
+  }, 35);
+}
+
+/* PROJECT FILTER */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.getAttribute('data-filter');
+    projectCards.forEach(card => {
+      const show = f === 'all' || card.getAttribute('data-cat') === f;
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+/* CONTACT FORM (static demo) */
+const form = document.getElementById('contact-form');
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toast-msg');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  toastMsg.textContent = "Message ready — connect this form to a backend to send it.";
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3200);
+  form.reset();
+});
+</script>
+</body>
+</html>
